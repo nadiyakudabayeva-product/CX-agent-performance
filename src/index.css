@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+  /* Zimran brand — vibrant purple (meetup-style) */
+  --color-primary: oklch(0.62 0.26 295);
+  --color-primary-foreground: oklch(0.99 0 0);
+  --color-ring: oklch(0.65 0.2 300);
+
+  --color-sidebar: oklch(0.22 0.04 300);
+  --color-sidebar-foreground: oklch(0.92 0.02 280);
+  --color-sidebar-accent: oklch(0.32 0.08 300);
+  --color-sidebar-border: oklch(0.35 0.06 300);
+
+  --color-background: oklch(0.1 0.01 280);
+  --color-foreground: oklch(0.96 0.01 280);
+  --color-card: oklch(0.18 0.025 285);
+  --color-card-foreground: oklch(0.96 0.01 280);
+  --color-muted: oklch(0.28 0.03 285);
+  --color-muted-foreground: oklch(0.72 0.03 280);
+  --color-border: oklch(0.32 0.04 285);
+  --color-top3-gold: oklch(0.78 0.12 85);
+  --color-top3-gold-border: oklch(0.72 0.14 75);
+
+  /* Grade semantics */
+  --color-grade-a: oklch(0.72 0.19 145);
+  --color-grade-b: oklch(0.78 0.16 75);
+  --color-grade-c: oklch(0.63 0.22 25);
+  --color-destructive: oklch(0.63 0.22 25);
+  --color-destructive-foreground: oklch(0.98 0 0);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-border);
+  }
+  body {
+    @apply min-h-svh bg-background font-sans text-foreground antialiased;
+  }
+}
+
+/* Scrolling ticker — two identical halves, translate -50% loops seamlessly */
+.zimran-marquee-track {
+  animation: zimran-marquee 45s linear infinite;
+}
+
+@keyframes zimran-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zimran-marquee-track {
+    animation: none;
+  }
+}

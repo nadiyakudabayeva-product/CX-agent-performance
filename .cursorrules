@@ -1,0 +1,90 @@
+# Agent Performance Tracking — Cursor rules
+
+## Product
+
+Web app for support operations: track agent KPIs over time, assign **A / B / C** performance grades from measurable rules, surface trends for **leads and agents**, and produce **action plans** (including AI-assisted drafts) grounded in `protocols_normalized.json`.
+
+## Data (single source of truth — no database)
+
+All authoritative data lives as JSON files under **`public/`** (served at `/agents_dashboard_flat.json` and `/protocols_normalized.json`). Do not introduce SQLite, Postgres, or other DBs unless the user explicitly changes this.
+
+| File | Role |
+|------|------|
+| `public/agents_dashboard_flat.json` | Weekly KPI rows per agent (~81 agents × ~23 weeks). |
+| `public/protocols_normalized.json` | Grading rules and the **3-week action protocol** table used for plans and copy. |
+
+### `agents_dashboard_flat.json` — row fields
+
+Use these names consistently in TypeScript types and UI:
+
+- `agent_id`, `agent_name`, `product`, `seniority`, `lead_jtl`, `qa`
+- `week`, `qc_pct`, `frt_minutes`, `nc_mistakes`, `performance_level`
+
+Treat `performance_level` as **data from the file**; recompute or cross-check grades in app logic using the rules below when the feature requires consistency.
+
+### `protocols_normalized.json`
+
+- Source for **normalized grading thresholds** and **protocol steps** (e.g. which actions apply for which grade/situation across the 3-week structure).
+- Prefer **loading and parsing** this file over hard-coding protocol text in components.
+
+## Grading logic (canonical)
+
+Evaluate **Grade A** first, then **Grade B**, else **Grade C**.
+
+**Shared conditions for A and B** (both require):
+
+- `frt_minutes` **<** 15  
+- `nc_mistakes` **<** 5  
+
+**Grade A**
+
+- `qc_pct` **≥** 98  
+- `frt_minutes` **<** 15  
+- `nc_mistakes` **<** 5  
+
+**Grade B**
+
+- `qc_pct` **≥ 96** and **< 98** — the **96–98%** QC band: **from 96% up to (but not including) 98%**. At **exactly 98% or higher**, Grade **A** wins (evaluate A before B).  
+- `frt_minutes` **<** 15  
+- `nc_mistakes` **<** 5  
+
+**Grade C**
+
+- Any metric fails the conditions for A and B (e.g. `qc_pct` < 96, `frt_minutes` ≥ 15, `nc_mistakes` ≥ 5, or mixed failures).
+
+**Note:** “B = 96–98” and “A = 98+” both mention **98**. **Always apply A first:** if `qc_pct` **≥ 98** with passing FRT/NC, the grade is **A**, not B.
+
+Implement this in a **single pure function** (e.g. `computeGrade(row)`) with unit-friendly inputs so dashboards and tests stay aligned.
+
+## Stack (required)
+
+- **React** + **TypeScript** — **Vite** as the build tool.
+- **React Router 7** for routing (`react-router` v7 APIs; use current RR7 docs).
+- **Tailwind CSS** for styling.
+- **shadcn/ui** for accessible UI primitives — add components via the official CLI/workflow; keep design consistent with existing shadcn patterns in the repo.
+- **Vercel AI SDK** for **action plan** generation: use structured prompts with **context from** `protocols_normalized.json` and the selected agent/week KPIs; never invent policy numbers that contradict the JSON.
+
+## AI / action plans
+
+- Call the AI SDK from **server-side** code (e.g. Vite dev server middleware, serverless API routes on Vercel, or `api/` routes — follow whatever the repo already uses). **Do not expose API keys** to the client.
+- Ground outputs in: agent identifiers, week, KPIs, computed grade, and relevant protocol rows from `protocols_normalized.json`.
+- Fail gracefully when the model or env is unavailable (clear UI message; optional static fallback from protocol text).
+
+## Engineering standards
+
+- **TypeScript strictness:** keep `npm run build` / `tsc` clean; **no known compile errors** on merge.
+- Prefer small, testable modules: **grading**, **data loaders**, **route components**.
+- When changing KPI or grade behavior, update or add tests if the project already uses a test runner; otherwise keep the grading function obviously pure and documented.
+- Match existing import style, folder layout, and naming in the repo when adding files.
+
+## Reference documentation (prefer these when unsure)
+
+- Vite: https://vite.dev/llms.txt  
+- React Router 7: https://reactrouter.com/home  
+- shadcn/ui: https://ui.shadcn.com/llms.txt  
+- Vercel AI SDK: https://ai-sdk.dev/llms.txt  
+
+## Out of scope unless requested
+
+- Adding a database or migrating JSON to a backend store.
+- Changing the canonical grading rules without explicit user approval (if product asks for tweaks, confirm ambiguities first).

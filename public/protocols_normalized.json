@@ -1,0 +1,32 @@
+{
+  "grading_summary": "Grade A: QC ≥ 98%, FRT < 15 min, NC mistakes < 5. Grade B: QC 96–97.99% with same FRT/NC gates. Grade C: any gate failed or QC < 96%.",
+  "action_protocol": [
+    {
+      "phase": "Week 1 — Stabilize",
+      "grade_focus": "C",
+      "actions": [
+        "Daily 15-minute QA review of last 10 tickets with lead",
+        "Use response templates for top 5 intents; track deviations",
+        "Log FRT outliers >12m in shared sheet"
+      ]
+    },
+    {
+      "phase": "Week 2 — Build habits",
+      "grade_focus": "B",
+      "actions": [
+        "Target QC drift: peer review two tickets per day",
+        "FRT: batch shallow replies within 5 minutes, deep work after",
+        "NC: root-cause tag for each mistake; one coaching micro-session"
+      ]
+    },
+    {
+      "phase": "Week 3 — Sustain",
+      "grade_focus": "A",
+      "actions": [
+        "Maintain streaks: zero NC mistakes for 5 consecutive days",
+        "Share one customer-delight example in weekly sync",
+        "Optional stretch: mentor one L1 on product nuances"
+      ]
+    }
+  ]
+}

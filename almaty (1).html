@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1a0e">
+<title>Алматы 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green-dark: #0e1a0e; --green-accent: #7ecb7e; --green-light: #f5fbf5; --green-border: #3a7a3a;
+    --bg: #f7f7f5; --bg-card: #ffffff; --bg-secondary: #f1f0eb;
+    --text: #1a1a18; --text-secondary: #6b6b65; --text-muted: #9b9b93;
+    --border: rgba(0,0,0,0.1); --border-strong: rgba(0,0,0,0.2);
+    --radius: 12px; --radius-sm: 8px; --radius-pill: 100px;
+    --d1: #1a3a5c; --d1-light: #e8f2fb; --d1-acc: #5ba3d9;
+    --d2: #3a1a5c; --d2-light: #f2e8fb; --d2-acc: #a35bd9;
+    --d3: #5c3a1a; --d3-light: #fbf2e8; --d3-acc: #d9935b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414; --bg-card: #1e1e1e; --bg-secondary: #252525;
+      --text: #f0f0ec; --text-secondary: #9b9b93; --text-muted: #6b6b65;
+      --border: rgba(255,255,255,0.1); --border-strong: rgba(255,255,255,0.2);
+      --green-light: #1a2e1a; --d1-light: #0e1e30; --d2-light: #1e0e30; --d3-light: #2e1e0e;
+    }
+  }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Onest', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 4rem; }
+  .container { max-width: 680px; margin: 0 auto; padding: 1rem; }
+
+  /* SYNC INDICATOR */
+  .sync-bar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 0.5px solid var(--border); margin-bottom: 1rem; font-size: 12px; color: var(--text-muted); }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; transition: background 0.3s; }
+  .sync-dot.connected { background: #5ecb5e; }
+  .sync-dot.syncing { background: #f0a832; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .hero { background: var(--green-dark); color: #fff; padding: 2rem 1.5rem 1.75rem; border-radius: var(--radius); margin-bottom: 1.25rem; }
+  .hero-tag { font-family: 'Unbounded', sans-serif; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--green-accent); margin-bottom: 0.6rem; display: block; }
+  .hero-title { font-family: 'Unbounded', sans-serif; font-size: clamp(2.2rem, 10vw, 3.5rem); font-weight: 900; line-height: 1; color: #fff; margin-bottom: 0.4rem; }
+  .hero-title span { color: var(--green-accent); }
+  .hero-sub { font-size: 13px; color: rgba(255,255,255,0.45); font-weight: 300; margin-bottom: 1rem; }
+  .hero-dates { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-date { font-family: 'Unbounded', sans-serif; font-size: 10px; padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.6); letter-spacing: 1px; }
+
+  .view-toggle { display: flex; gap: 0; background: var(--bg-secondary); border-radius: var(--radius); padding: 4px; margin-bottom: 1.25rem; }
+  .view-btn { flex: 1; font-family: 'Onest', sans-serif; font-size: 13px; font-weight: 500; padding: 10px 8px; border-radius: 9px; border: none; background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; -webkit-tap-highlight-color: transparent; }
+  .view-btn.active { background: var(--bg-card); color: var(--text); }
+  .view-btn i { font-size: 15px; }
+
+  .cats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .cat-btn { font-family: 'Onest', sans-serif; font-size: 12px; font-weight: 500; padding: 7px 13px; border-radius: var(--radius-pill); border: 1.5px solid var(--border-strong); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 5px; -webkit-tap-highlight-color: transparent; }
+  .cat-btn.active { background: var(--green-dark); color: var(--green-accent); border-color: var(--green-dark); }
+
+  .section-label { font-family: 'Unbounded', sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.875rem; }
+
+  .places-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width: 400px) { .places-grid { grid-template-columns: 1fr 1fr; } }
+
+  .place-card { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 0.875rem; position: relative; transition: all 0.2s; -webkit-tap-highlight-color: transparent; }
+  .place-card.custom-card { border-style: dashed; }
+  .place-card.in-day-1 { border: 1.5px solid var(--d1-acc); background: var(--d1-light); }
+  .place-card.in-day-2 { border: 1.5px solid var(--d2-acc); background: var(--d2-light); }
+  .place-card.in-day-3 { border: 1.5px solid var(--d3-acc); background: var(--d3-light); }
+
+  .place-emoji { font-size: 20px; margin-bottom: 7px; display: block; }
+  .place-name { font-weight: 500; font-size: 13px; color: var(--text); margin-bottom: 3px; }
+  .place-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+  .cat-tag { display: inline-block; font-size: 9px; padding: 2px 7px; border-radius: var(--radius-pill); border: 0.5px solid var(--border); color: var(--text-muted); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .place-day-btns { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+  .day-pill { font-family: 'Onest', sans-serif; font-size: 10px; font-weight: 500; padding: 4px 9px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.15s; -webkit-tap-highlight-color: transparent; }
+  .day-pill:active { transform: scale(0.93); }
+  .day-pill.active-1 { background: var(--d1); color: #fff; border-color: var(--d1); }
+  .day-pill.active-2 { background: var(--d2); color: #fff; border-color: var(--d2); }
+  .day-pill.active-3 { background: var(--d3); color: #fff; border-color: var(--d3); }
+
+  .place-del-btn { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; border: none; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; color: var(--text-muted); padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  .empty-state { grid-column: 1/-1; text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 13px; }
+
+  .add-place-toggle { display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Onest', sans-serif; font-size: 13px; font-weight: 500; padding: 12px 16px; border-radius: var(--radius-sm); border: 1.5px dashed var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; margin-bottom: 1.25rem; width: 100%; -webkit-tap-highlight-color: transparent; }
+  .add-place-toggle.open { background: var(--green-dark); color: var(--green-accent); border-color: var(--green-dark); border-style: solid; }
+
+  .add-form { background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.25rem; display: none; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 380px) { .form-row { grid-template-columns: 1fr; } }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 500; }
+  .form-input { font-family: 'Onest', sans-serif; font-size: 14px; padding: 10px 12px; border: 0.5px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text); outline: none; transition: border 0.2s; width: 100%; -webkit-appearance: none; }
+  .form-input:focus { border-color: var(--green-border); }
+  .form-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .btn-primary { font-family: 'Onest', sans-serif; font-size: 13px; font-weight: 500; padding: 10px 18px; border-radius: var(--radius-sm); border: none; background: var(--green-dark); color: var(--green-accent); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .btn-secondary { font-family: 'Onest', sans-serif; font-size: 13px; padding: 10px 14px; border-radius: var(--radius-sm); border: 0.5px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+  .schedule { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+  .sched-block { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .sched-head { padding: 0.875rem 1rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid var(--border); }
+  .sched-head-1 { background: var(--d1-light); }
+  .sched-head-2 { background: var(--d2-light); }
+  .sched-head-3 { background: var(--d3-light); }
+  .sched-day-label { font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 700; }
+  .sched-day-label-1 { color: var(--d1); }
+  .sched-day-label-2 { color: var(--d2); }
+  .sched-day-label-3 { color: var(--d3); }
+  .sched-day-date { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .sched-n { font-size: 11px; color: var(--text-muted); }
+  .sched-items { padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .sched-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-secondary); }
+  .sched-emoji { font-size: 16px; flex-shrink: 0; }
+  .sched-info { flex: 1; min-width: 0; }
+  .sched-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sched-cat { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .sched-rm { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 14px; padding: 4px; display: flex; align-items: center; flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
+  .sched-empty { padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 12px; }
+
+  .divider { height: 0.5px; background: var(--border); margin: 2rem 0; }
+
+  .music-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .badge { font-family: 'Unbounded', sans-serif; font-size: 9px; background: var(--green-accent); color: var(--green-dark); padding: 3px 8px; border-radius: var(--radius-pill); font-weight: 700; }
+  .music-add { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .music-input { flex: 1; font-family: 'Onest', sans-serif; font-size: 14px; padding: 11px 14px; border: 0.5px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text); outline: none; -webkit-appearance: none; min-width: 0; }
+  .music-input:focus { border-color: var(--green-border); }
+  .music-add-btn { font-family: 'Onest', sans-serif; font-size: 13px; font-weight: 500; padding: 11px 16px; border-radius: var(--radius-sm); border: none; background: var(--green-dark); color: var(--green-accent); cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px; flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
+  .music-list { display: flex; flex-direction: column; gap: 8px; }
+  .music-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--bg-card); border: 0.5px solid var(--border); border-radius: var(--radius-sm); }
+  .music-num { font-family: 'Unbounded', sans-serif; font-size: 10px; color: var(--text-muted); min-width: 20px; }
+  .music-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--green-dark); display: flex; align-items: center; justify-content: center; color: var(--green-accent); font-size: 16px; flex-shrink: 0; }
+  .music-info { flex: 1; min-width: 0; }
+  .music-title { font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .music-type { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .music-delete { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 4px; border-radius: 4px; display: flex; align-items: center; flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
+  .empty-music { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="sync-bar">
+    <div class="sync-dot" id="sync-dot"></div>
+    <span id="sync-label">Подключение...</span>
+  </div>
+
+  <div class="hero">
+    <span class="hero-tag">Поездка · Май 2025</span>
+    <div class="hero-title">АЛ<span>МА</span>ТЫ</div>
+    <div class="hero-sub">3 дня · куча идей</div>
+    <div class="hero-dates">
+      <span class="hero-date">15 МАЯ ЧТ</span>
+      <span class="hero-date">16 МАЯ ПТ</span>
+      <span class="hero-date">17 МАЯ СБ</span>
+    </div>
+  </div>
+
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="setView('places')" id="vbtn-places"><i class="ti ti-map-pin"></i> Все места</button>
+    <button class="view-btn" onclick="setView('schedule')" id="vbtn-schedule"><i class="ti ti-calendar"></i> По дням</button>
+  </div>
+
+  <div id="view-places">
+    <div class="cats">
+      <button class="cat-btn active" onclick="setFilter('all')" data-cat="all"><i class="ti ti-layout-grid"></i> Всё</button>
+      <button class="cat-btn" onclick="setFilter('cafe')" data-cat="cafe"><i class="ti ti-coffee"></i> Кафе</button>
+      <button class="cat-btn" onclick="setFilter('activity')" data-cat="activity"><i class="ti ti-bolt"></i> Активности</button>
+      <button class="cat-btn" onclick="setFilter('museum')" data-cat="museum"><i class="ti ti-building"></i> Музеи</button>
+      <button class="cat-btn" onclick="setFilter('park')" data-cat="park"><i class="ti ti-trees"></i> Парки</button>
+      <button class="cat-btn" onclick="setFilter('nightlife')" data-cat="nightlife"><i class="ti ti-moon"></i> Ночная жизнь</button>
+    </div>
+    <div class="section-label" id="places-label">Все места</div>
+    <div class="places-grid" id="places-grid"></div>
+    <button class="add-place-toggle" id="add-toggle" onclick="toggleForm()"><i class="ti ti-plus"></i> Добавить своё место</button>
+    <div class="add-form" id="add-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Название</label>
+          <input class="form-input" id="f-name" placeholder="Например, Coffeeroom" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Категория</label>
+          <select class="form-input" id="f-cat">
+            <option value="cafe">Кафе</option>
+            <option value="activity">Активности</option>
+            <option value="museum">Музеи</option>
+            <option value="park">Парки</option>
+            <option value="nightlife">Ночная жизнь</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Описание</label>
+          <input class="form-input" id="f-desc" placeholder="Пару слов о месте..." />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Эмодзи</label>
+          <input class="form-input" id="f-emoji" placeholder="🍕" maxlength="2" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" onclick="addPlace()">Добавить</button>
+        <button class="btn-secondary" onclick="toggleForm()">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-schedule" style="display:none">
+    <div class="schedule" id="schedule"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="music-header">
+    <div class="section-label" style="margin-bottom:0">Плейлист поездки</div>
+    <span class="badge" id="track-count">0 треков</span>
+  </div>
+  <div class="music-add">
+    <input class="music-input" id="music-input" placeholder="Трек, артист, ссылка..." />
+    <button class="music-add-btn" onclick="addTrack()"><i class="ti ti-plus"></i> Добавить</button>
+  </div>
+  <div class="music-list" id="music-list">
+    <div class="empty-music">Добавь первый трек для поездки 🎵</div>
+  </div>
+
+</div>
+
+<!-- Firebase -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue, set, push, remove, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDKPTOgsE7P6wARmCXI-cnTbxad2ZbpbUI",
+  authDomain: "planning-with-ai-7f09a.firebaseapp.com",
+  projectId: "planning-with-ai-7f09a",
+  storageBucket: "planning-with-ai-7f09a.firebasestorage.app",
+  messagingSenderId: "432038379417",
+  appId: "1:432038379417:web:a27750c0ff457a50339d08",
+  databaseURL: "https://planning-with-ai-7f09a-default-rtdb.firebaseio.com"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const DAYS = [
+  { id:1, label:'День 1', date:'15 мая, чт' },
+  { id:2, label:'День 2', date:'16 мая, пт' },
+  { id:3, label:'День 3', date:'17 мая, сб' },
+];
+
+const PRESET_PLACES = [
+  {id:'p1',cat:'cafe',emoji:'☕',name:'Coffeeroom',desc:'Уютное место с хорошим эспрессо и завтраками',custom:false},
+  {id:'p2',cat:'cafe',emoji:'🥐',name:'Fabrika',desc:'Кофейня в старом заводском здании, атмосферная',custom:false},
+  {id:'p3',cat:'cafe',emoji:'🍜',name:'Dastarkhan',desc:'Казахская кухня, бесбармак и самсы — всё свежее',custom:false},
+  {id:'p4',cat:'cafe',emoji:'🍣',name:'Tokyo Garden',desc:'Суши и роллы, популярное место у местных',custom:false},
+  {id:'p5',cat:'cafe',emoji:'🥗',name:'Nauryz Kitchen',desc:'Фьюжн казахской и европейской кухни',custom:false},
+  {id:'p6',cat:'activity',emoji:'🏔️',name:'Чимбулак',desc:'Горнолыжный курорт, летом — трекинги и подъёмники',custom:false},
+  {id:'p7',cat:'activity',emoji:'🎿',name:'Медеу',desc:'Высокогорный каток, одна из визиток Алматы',custom:false},
+  {id:'p8',cat:'activity',emoji:'🧗',name:'Big Almaty Lake',desc:'Горное озеро с видом — дорога туда уже приключение',custom:false},
+  {id:'p9',cat:'activity',emoji:'🚡',name:'Канатная дорога',desc:'С Кок-Тобе открывается панорама всего города',custom:false},
+  {id:'p10',cat:'museum',emoji:'🏛️',name:'Центральный музей',desc:'Главный государственный музей, история Казахстана',custom:false},
+  {id:'p11',cat:'museum',emoji:'🎨',name:'Kasteyev Gallery',desc:'Казахское и центральноазиатское искусство',custom:false},
+  {id:'p12',cat:'museum',emoji:'🏺',name:'Муз. инструментов',desc:'Уникальные традиционные инструменты Казахстана',custom:false},
+  {id:'p13',cat:'park',emoji:'🌿',name:'Парк Горького',desc:'Самый большой парк в центре, розарий, фонтаны',custom:false},
+  {id:'p14',cat:'park',emoji:'🌲',name:'Ботанический сад',desc:'Огромный тихий сад, редкие растения',custom:false},
+  {id:'p15',cat:'park',emoji:'🦅',name:'Кок-Тобе',desc:'Холм с парком, аттракционами и статуей Битлов',custom:false},
+  {id:'p16',cat:'nightlife',emoji:'🎶',name:'Caravan',desc:'Живая музыка, бары, тусовка по пятницам',custom:false},
+  {id:'p17',cat:'nightlife',emoji:'🍻',name:'Zhuldyz Bar',desc:'Местное пиво, уютный двор, играют джаз',custom:false},
+  {id:'p18',cat:'nightlife',emoji:'🎉',name:'Route 66',desc:'Рок-клуб, живые выступления почти каждую неделю',custom:false},
+];
+
+const catNames = {all:'Все места',cafe:'Кафе и рестораны',activity:'Активности',museum:'Музеи',park:'Парки и природа',nightlife:'Ночная жизнь'};
+
+// State (from Firebase)
+let customPlaces = {};   // { firebaseKey: placeObj }
+let assigned = {};       // { placeId: dayId }
+let tracks = {};         // { firebaseKey: trackObj }
+let filter = 'all';
+let currentView = 'places';
+
+// Sync status
+function setSyncStatus(status) {
+  const dot = document.getElementById('sync-dot');
+  const label = document.getElementById('sync-label');
+  if (status === 'connected') { dot.className='sync-dot connected'; label.textContent='Синхронизировано — все видят изменения'; }
+  else if (status === 'syncing') { dot.className='sync-dot syncing'; label.textContent='Сохранение...'; }
+  else { dot.className='sync-dot'; label.textContent='Нет соединения'; }
+}
+
+// LISTEN to Firebase
+onValue(ref(db, 'almaty/customPlaces'), snap => {
+  customPlaces = snap.val() || {};
+  renderPlaces();
+  if (currentView === 'schedule') renderSchedule();
+});
+
+onValue(ref(db, 'almaty/assigned'), snap => {
+  assigned = snap.val() || {};
+  renderPlaces();
+  if (currentView === 'schedule') renderSchedule();
+});
+
+onValue(ref(db, 'almaty/tracks'), snap => {
+  tracks = snap.val() || {};
+  renderTracks();
+});
+
+// Connected state
+onValue(ref(db, '.info/connected'), snap => {
+  setSyncStatus(snap.val() ? 'connected' : 'offline');
+});
+
+// All places = preset + custom
+function allPlaces() {
+  const custom = Object.entries(customPlaces).map(([fbKey, p]) => ({...p, fbKey}));
+  return [...PRESET_PLACES, ...custom];
+}
+
+// VIEWS
+window.setView = function(v) {
+  currentView = v;
+  document.getElementById('view-places').style.display = v==='places' ? 'block' : 'none';
+  document.getElementById('view-schedule').style.display = v==='schedule' ? 'block' : 'none';
+  document.getElementById('vbtn-places').classList.toggle('active', v==='places');
+  document.getElementById('vbtn-schedule').classList.toggle('active', v==='schedule');
+  if (v === 'schedule') renderSchedule();
+}
+
+window.setFilter = function(cat) {
+  filter = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  document.getElementById('places-label').textContent = catNames[cat] || 'Все места';
+  renderPlaces();
+}
+
+window.toggleForm = function() {
+  const form = document.getElementById('add-form'), btn = document.getElementById('add-toggle');
+  const open = form.style.display !== 'block';
+  form.style.display = open ? 'block' : 'none';
+  btn.classList.toggle('open', open);
+  if (open) setTimeout(() => document.getElementById('f-name').focus(), 100);
+}
+
+window.addPlace = function() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { document.getElementById('f-name').focus(); return; }
+  const cat = document.getElementById('f-cat').value;
+  const desc = document.getElementById('f-desc').value.trim();
+  const emoji = document.getElementById('f-emoji').value.trim() || '📍';
+  setSyncStatus('syncing');
+  push(ref(db, 'almaty/customPlaces'), { cat, emoji, name, desc: desc || 'Добавлено вами', custom: true, id: 'c_' + Date.now() });
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-desc').value = '';
+  document.getElementById('f-emoji').value = '';
+  if (filter !== 'all' && filter !== cat) setFilter(cat);
+  toggleForm();
+}
+
+window.deletePlace = function(fbKey, placeId) {
+  setSyncStatus('syncing');
+  remove(ref(db, 'almaty/customPlaces/' + fbKey));
+  // also remove from assigned
+  if (assigned[placeId] !== undefined) {
+    remove(ref(db, 'almaty/assigned/' + placeId));
+  }
+}
+
+window.assignDay = function(placeId, dayId) {
+  setSyncStatus('syncing');
+  if (assigned[placeId] === dayId) {
+    remove(ref(db, 'almaty/assigned/' + placeId));
+  } else {
+    set(ref(db, 'almaty/assigned/' + placeId), dayId);
+  }
+}
+
+window.removeFromDay = function(placeId) {
+  setSyncStatus('syncing');
+  remove(ref(db, 'almaty/assigned/' + placeId));
+}
+
+function renderPlaces() {
+  const grid = document.getElementById('places-grid');
+  const list = filter === 'all' ? allPlaces() : allPlaces().filter(p => p.cat === filter);
+  if (!list.length) { grid.innerHTML = '<div class="empty-state">Пока ничего — добавь своё место!</div>'; return; }
+  grid.innerHTML = list.map(p => {
+    const day = assigned[p.id];
+    return `<div class="place-card${day ? ' in-day-'+day : ''}${p.custom ? ' custom-card' : ''}">
+      ${p.custom ? `<button class="place-del-btn" onclick="deletePlace('${p.fbKey}','${p.id}')" aria-label="Удалить"><i class="ti ti-x"></i></button>` : ''}
+      <span class="place-emoji">${p.emoji}</span>
+      <div class="place-name">${p.name}</div>
+      <div class="place-desc">${p.desc}</div>
+      <span class="cat-tag">${(catNames[p.cat]||'').split(' ')[0]}</span>
+      <div class="place-day-btns">
+        ${DAYS.map(d => `<button class="day-pill${assigned[p.id]===d.id?' active-'+d.id:''}" onclick="assignDay('${p.id}',${d.id})">${assigned[p.id]===d.id?'✓ ':''}${d.date.split(',')[0]}</button>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderSchedule() {
+  const c = document.getElementById('schedule');
+  const places = allPlaces();
+  c.innerHTML = DAYS.map(day => {
+    const items = places.filter(p => assigned[p.id] === day.id);
+    const n = items.length;
+    return `<div class="sched-block">
+      <div class="sched-head sched-head-${day.id}">
+        <div>
+          <div class="sched-day-label sched-day-label-${day.id}">${day.label}</div>
+          <div class="sched-day-date">${day.date}</div>
+        </div>
+        <span class="sched-n">${n} ${n===1?'место':n>1&&n<5?'места':'мест'}</span>
+      </div>
+      <div class="sched-items">
+        ${items.length ? items.map(p => `<div class="sched-item">
+          <span class="sched-emoji">${p.emoji}</span>
+          <div class="sched-info"><div class="sched-name">${p.name}</div><div class="sched-cat">${(catNames[p.cat]||'').split(' ')[0]}</div></div>
+          <button class="sched-rm" onclick="removeFromDay('${p.id}')" aria-label="Убрать"><i class="ti ti-x"></i></button>
+        </div>`).join('') : '<div class="sched-empty">Пока пусто — добавь места во вкладке «Все места»</div>'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.addTrack = function() {
+  const input = document.getElementById('music-input');
+  const val = input.value.trim();
+  if (!val) return;
+  setSyncStatus('syncing');
+  push(ref(db, 'almaty/tracks'), { title: val, ts: Date.now() });
+  input.value = '';
+}
+
+window.deleteTrack = function(fbKey) {
+  setSyncStatus('syncing');
+  remove(ref(db, 'almaty/tracks/' + fbKey));
+}
+
+function renderTracks() {
+  const list = document.getElementById('music-list');
+  const items = Object.entries(tracks).sort((a,b) => (a[1].ts||0)-(b[1].ts||0));
+  const n = items.length;
+  document.getElementById('track-count').textContent = n + ' ' + (n===1?'трек':n<5?'трека':'треков');
+  if (!n) { list.innerHTML = '<div class="empty-music">Добавь первый трек для поездки 🎵</div>'; return; }
+  list.innerHTML = items.map(([fbKey, t], i) => `<div class="music-item">
+    <span class="music-num">${String(i+1).padStart(2,'0')}</span>
+    <div class="music-icon"><i class="ti ti-music"></i></div>
+    <div class="music-info"><div class="music-title">${t.title}</div><div class="music-type">трек</div></div>
+    <button class="music-delete" onclick="deleteTrack('${fbKey}')" aria-label="Удалить"><i class="ti ti-x"></i></button>
+  </div>`).join('');
+}
+
+document.getElementById('music-input').addEventListener('keydown', e => { if (e.key==='Enter') addTrack(); });
+document.getElementById('f-name').addEventListener('keydown', e => { if (e.key==='Enter') addPlace(); });
+</script>
+</body>
+</html>
